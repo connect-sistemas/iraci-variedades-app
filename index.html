@@ -3,17 +3,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Iraci Variedades — App</title>
+<title>Iraci Variedades — App | Catálogo e Pedidos pelo WhatsApp</title>
 <meta name="description" content="App da Iraci Variedades: catálogo completo, monte seu pedido e finalize pelo WhatsApp. Henrique Jorge, Fortaleza/CE.">
+<link rel="canonical" href="https://connect-sistemas.github.io/iraci-variedades-app/">
 <meta name="theme-color" content="#5e1f6e">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Iraci Variedades">
+<meta property="og:title" content="Iraci Variedades — App | Catálogo e Pedidos pelo WhatsApp">
+<meta property="og:description" content="Catálogo completo da Iraci Variedades: perfumes Natura, roupas, brinquedos e kits. Monte seu pedido e finalize pelo WhatsApp. Henrique Jorge, Fortaleza/CE.">
+<meta property="og:url" content="https://connect-sistemas.github.io/iraci-variedades-app/">
+<meta property="og:image" content="https://connect-sistemas.github.io/iraci-variedades-app/img/macaquinho-plus.jpg">
+<meta property="og:image:alt" content="Moda plus size na Iraci Variedades">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Iraci Variedades — App">
+<meta name="twitter:description" content="Monte seu pedido no catálogo e finalize pelo WhatsApp. Henrique Jorge, Fortaleza/CE.">
+<meta name="twitter:image" content="https://connect-sistemas.github.io/iraci-variedades-app/img/macaquinho-plus.jpg">
+
+<!-- Dados da loja para o Google (SEO local) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "Iraci Variedades",
+  "description": "Loja de variedades no Henrique Jorge, Fortaleza/CE: perfumes Natura (Kaiak, Tododia, Una), cuidados pessoais, maquiagem, roupas, brinquedos, kits e cestas de presente. Pedidos pelo WhatsApp.",
+  "url": "https://connect-sistemas.github.io/iraci-variedades-app/",
+  "image": "https://connect-sistemas.github.io/iraci-variedades-app/img/logo-perfil.jpg",
+  "logo": "https://connect-sistemas.github.io/iraci-variedades-app/img/logo-perfil.jpg",
+  "telephone": "+55 85 98575-9810",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua Professor Edgar de Arruda, 1669 — Henrique Jorge",
+    "addressLocality": "Fortaleza",
+    "addressRegion": "CE",
+    "postalCode": "60510-350",
+    "addressCountry": "BR"
+  },
+  "sameAs": [
+    "https://www.instagram.com/iracivariedades_"
+  ]
+}
+</script>
+
+<!-- PWA -->
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Iraci Variedades">
 <link rel="icon" href="img/logo-perfil.jpg">
-<link rel="apple-touch-icon" href="img/logo-perfil.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -82,6 +129,14 @@
   .sobre-app h3{margin-bottom:8px}
   .sobre-app p{color:#453850;font-size:.94rem;margin-bottom:10px}
   .sobre-app .end{font-size:.9rem;color:var(--cinza)}
+
+  .local-app{margin:14px 14px 0;background:#fff;border:1px solid var(--linha);border-radius:18px;overflow:hidden}
+  .local-app .l-txt{padding:16px 18px 6px}
+  .local-app h3{margin-bottom:6px}
+  .local-app p{color:#453850;font-size:.94rem}
+  .local-app iframe{width:100%;height:230px;border:0;display:block;margin-top:10px}
+  .local-app .l-botoes{display:flex;gap:10px;padding:14px 18px 18px}
+  .local-app .l-botoes .btn{flex:1;justify-content:center}
 
   /* ---------- catálogo ---------- */
   .busca{padding:14px 14px 0}
@@ -159,7 +214,7 @@
     <!-- INÍCIO -->
     <div class="tela ativa" id="tela-inicio">
       <div class="banner">
-        <img src="img/macaquinho-plus.jpg" alt="Moda plus size na Iraci Variedades">
+        <img src="img/macaquinho-plus.jpg" alt="Moda plus size na Iraci Variedades" fetchpriority="high">
         <div class="veo"></div>
         <div class="txt">
           <h1>Tudo que você procura, <em>num só lugar</em>.</h1>
@@ -188,12 +243,24 @@
       </div>
 
       <div class="sobre-app">
-        <img src="img/brinquedos.jpg" alt="Seleção de brinquedos da Iraci Variedades">
+        <img src="img/brinquedos.jpg" alt="Seleção de brinquedos da Iraci Variedades" loading="lazy" decoding="async">
         <div class="s-txt">
           <h3>A Iraci Variedades 💜</h3>
           <p>Perfumes Natura (Kaiak, Tododia, Una), cuidados e maquiagem, roupas masculinas e plus size, brinquedos e kits e cestas de presente — a lojinha completa do Henrique Jorge.</p>
           <p class="end">📍 Rua Professor Edgar de Arruda, 1669 — Henrique Jorge, Fortaleza/CE<br>
           📸 <a href="https://www.instagram.com/iracivariedades_" target="_blank" rel="noopener" style="color:var(--magenta);font-weight:700">@iracivariedades_</a></p>
+        </div>
+      </div>
+
+      <div class="local-app">
+        <div class="l-txt">
+          <h3>Onde estamos 📍</h3>
+          <p>Rua Professor Edgar de Arruda, 1669 — Henrique Jorge, Fortaleza/CE. Passe na loja ou chame no WhatsApp pra combinar sua retirada ou entrega.</p>
+        </div>
+        <iframe title="Iraci Variedades no Google Maps — loja de variedades no Henrique Jorge, Fortaleza/CE" src="https://maps.google.com/maps?q=Rua%20Professor%20Edgar%20de%20Arruda%2C%201669%20-%20Henrique%20Jorge%2C%20Fortaleza%20-%20CE%2C%2060510-350&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="l-botoes">
+          <a class="btn btn-whats" href="https://wa.me/5585985759810?text=Ol%C3%A1%2C%20Iraci%20Variedades!%20Vim%20pelo%20app%20e%20quero%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-magenta" href="https://www.google.com/maps/search/?api=1&query=Rua+Professor+Edgar+de+Arruda,+1669+-+Henrique+Jorge,+Fortaleza,+CE" target="_blank" rel="noopener">Como chegar</a>
         </div>
       </div>
     </div>
@@ -280,7 +347,7 @@ function irPara(tela){
 function montarDestaques(){
   document.getElementById('destaques').innerHTML = PRODUTOS.map(p => `
     <div class="dest" onclick="irPara('catalogo')">
-      <img src="${p.img}" alt="${p.nome}" loading="lazy">
+      <img src="${p.img}" alt="${p.nome}" loading="lazy" decoding="async">
       <div class="d-info">
         <b>${p.nome}</b>
         ${p.preco ? `<span><span class="de">${dinheiro(p.de)}</span>${dinheiro(p.preco)}</span>` : `<span class="consulta">Preço sob consulta</span>`}
@@ -303,7 +370,7 @@ function montarLista(){
     (p.nome + ' ' + p.desc).toLowerCase().includes(busca));
   document.getElementById('lista').innerHTML = lista.length ? lista.map(p => `
     <article class="card">
-      <img src="${p.img}" alt="${p.nome}" loading="lazy">
+      <img src="${p.img}" alt="${p.nome}" loading="lazy" decoding="async">
       <div class="c-info">
         <h3>${p.nome}</h3>
         <p class="desc">${p.desc}</p>
@@ -413,6 +480,13 @@ montarDestaques();
 montarChips();
 montarLista();
 atualizarPedido();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
